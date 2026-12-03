@@ -8,9 +8,6 @@
   --color-ink: #2c3e4a;
   --color-mist: #8a9aa5;
 
-  --font-serif:
-    "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
-
   --animate-wave: wave 1s ease-in-out infinite;
   --animate-slide: slide 1.4s ease-in-out infinite;
 }

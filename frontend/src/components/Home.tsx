@@ -16,11 +16,7 @@ const BARS = Array.from({ length: 28 }, (_, i) => ({
 export function Home({ recording, error, onStart, onStop }: Props) {
   return (
     <section className="flex flex-1 flex-col items-center justify-center px-4 text-center">
-      <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-aqua">
-        <span className="h-px w-6 bg-aqua" />
-        VOICE CONDITION CHECK
-      </p>
-      <h1 className="mt-6 font-serif text-5xl font-semibold tracking-widest">
+      <h1 className="text-5xl font-semibold tracking-widest">
         調声
       </h1>
       <p className="mt-8 text-sm leading-loose tracking-wider text-mist">
