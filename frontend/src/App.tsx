@@ -3,8 +3,7 @@ import { Analyzing } from "./components/Analyzing";
 import { Home } from "./components/Home";
 import { Logo } from "./components/icons";
 import { Result, type AnalysisResult } from "./components/Result";
-
-const RECORDING_TYPES = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus"];
+import { toWav } from "./wav";
 
 type Phase = "idle" | "recording" | "analyzing";
 
@@ -12,21 +11,10 @@ export default function App() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [measuredAt, setMeasuredAt] = useState("");
   const recorderRef = useRef<MediaRecorder | null>(null);
 
   async function startRecording() {
     setError(null);
-    const mimeType = RECORDING_TYPES.find((type) =>
-      MediaRecorder.isTypeSupported(type),
-    );
-    if (!mimeType) {
-      setError(
-        "このブラウザの録音形式には対応していません。Chrome か Firefox をお使いください",
-      );
-      return;
-    }
-
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -36,7 +24,8 @@ export default function App() {
       );
       return;
     }
-    const recorder = new MediaRecorder(stream, { mimeType });
+    // 録音形式は指定せず、ブラウザの標準形式で録音する(送信前に WAV に変換する)
+    const recorder = new MediaRecorder(stream);
     const chunks: Blob[] = [];
 
     recorder.ondataavailable = (e) => chunks.push(e.data);
@@ -58,17 +47,10 @@ export default function App() {
     setPhase("analyzing");
     try {
       const form = new FormData();
-      form.append("audio", recorded);
+      form.append("audio", await toWav(recorded), "voice.wav");
       const res = await fetch("/api/analyze", { method: "POST", body: form });
       if (!res.ok) throw new Error(`分析に失敗しました (${res.status})`);
       setResult(await res.json());
-      setMeasuredAt(
-        new Date().toLocaleDateString("ja-JP", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        }),
-      );
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -86,12 +68,9 @@ export default function App() {
       <header className="flex h-20 items-center justify-between px-6 sm:px-16">
         <Logo />
         {result && (
-          <div className="flex items-center gap-4 text-xs tracking-wider text-mist">
-            <span>{measuredAt}</span>
-            <span className="rounded-full bg-blush-soft px-3 py-1 text-blush">
-              今日の記録
-            </span>
-          </div>
+          <span className="rounded-full bg-blush-soft px-3 py-1 text-xs tracking-wider text-blush">
+            今日の記録
+          </span>
         )}
       </header>
 
