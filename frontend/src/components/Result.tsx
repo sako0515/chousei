@@ -27,11 +27,7 @@ export function Result({ result, onRetry }: Props) {
     <section className="mx-auto w-full max-w-5xl px-4 py-12">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-aqua">
-            <span className="h-px w-6 bg-aqua" />
-            TODAY&apos;S CONDITION
-          </p>
-          <h1 className="mt-4 font-serif text-3xl font-semibold tracking-widest sm:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-widest sm:text-4xl">
             今日の声のコンディション
           </h1>
           <p className="mt-3 text-sm tracking-wider text-mist">
@@ -63,7 +59,7 @@ export function Result({ result, onRetry }: Props) {
 
         <Card title="声から感じる気分">
           {top.length > 0 && (
-            <p className="mb-5 font-serif text-2xl font-semibold tracking-widest">
+            <p className="mb-5 text-2xl font-semibold tracking-widest">
               {top[0].name}
             </p>
           )}
@@ -81,20 +77,6 @@ export function Result({ result, onRetry }: Props) {
             ))}
           </div>
         </Card>
-
-        <div className="flex items-center gap-6 rounded-2xl border border-blush/30 bg-linear-to-r from-blush-soft to-white p-6 md:col-span-2">
-          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-blush">
-            ✦
-          </span>
-          <div>
-            <p className="text-[10px] font-semibold tracking-[0.25em] text-blush">
-              YOUR WORDS
-            </p>
-            <p className="mt-1 font-serif text-lg font-semibold tracking-wider">
-              「{result.text || "(聞き取れませんでした)"}」
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -162,7 +144,7 @@ function Ring({ score }: { score: number }) {
           className="stroke-aqua"
         />
       </svg>
-      <p className="absolute inset-0 grid place-items-center font-serif text-4xl font-semibold">
+      <p className="absolute inset-0 grid place-items-center text-4xl font-semibold">
         <span>
           {score}
           <span className="text-xs font-normal text-mist"> / 100</span>

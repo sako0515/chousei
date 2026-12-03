@@ -9,7 +9,7 @@ export function Analyzing() {
             <MicIcon className="size-6 text-aqua" />
           </div>
         </div>
-        <p className="mt-4 font-serif text-lg font-semibold tracking-wider">
+        <p className="mt-4 text-lg font-semibold tracking-wider">
           声の響きを読み取っています
         </p>
         <p className="mt-3 text-xs tracking-wider text-mist">
